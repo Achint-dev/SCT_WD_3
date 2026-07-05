@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillCraft Quiz - Interactive Trivia Game</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="quiz-app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="logo">Skill<span>Quiz</span></h1>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </header>
+
+    <!-- Start Screen -->
+    <div id="screen-start" class="quiz-screen active">
+      <div class="welcome-box">
+        <div class="quiz-icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="quiz-welcome-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </div>
+        <h2>Ready to test your skills?</h2>
+        <p>Challenge yourself with 15 questions covering HTML, CSS, JavaScript, and General Web Technology basics.</p>
+        <ul class="rules-list">
+          <li>⏱️ 15 seconds limit per question.</li>
+          <li>🎯 Correct answers earn points.</li>
+          <li>🔄 Shuffled questions & options every attempt.</li>
+          <li>📊 View your detailed performance at the end.</li>
+        </ul>
+        <button id="btn-start" class="btn btn-primary btn-block">Start Quiz</button>
+      </div>
+    </div>
+
+    <!-- Active Quiz Screen -->
+    <div id="screen-quiz" class="quiz-screen hidden">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span id="question-counter">Question 1 of 15</span>
+        <div class="timer-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span id="timer-sec">15</span>s
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+      </div>
+
+      <!-- Question Text -->
+      <div class="question-container">
+        <h3 id="question-text">Here is the question text?</h3>
+      </div>
+
+      <!-- Multiple Choice Options -->
+      <div class="options-container" id="options-container">
+        <!-- Option buttons dynamically generated -->
+        <button class="option-btn">Option 1</button>
+        <button class="option-btn">Option 2</button>
+        <button class="option-btn">Option 3</button>
+        <button class="option-btn">Option 4</button>
+      </div>
+
+      <!-- Footer Action -->
+      <div class="quiz-footer">
+        <button id="btn-next" class="btn btn-primary" disabled>Next Question</button>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="screen-result" class="quiz-screen hidden">
+      <div class="result-box">
+        <h2>Quiz Completed!</h2>
+        
+        <!-- Score Card -->
+        <div class="score-card">
+          <div class="score-number"><span id="score-correct">0</span> / <span id="score-total">15</span></div>
+          <p id="score-feedback">Good job! Keep learning.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-val" id="stat-pct">0%</span>
+            <span class="stat-lbl">Score Pct</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val correct" id="stat-correct">0</span>
+            <span class="stat-lbl">Correct</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val wrong" id="stat-wrong">0</span>
+            <span class="stat-lbl">Wrong</span>
+          </div>
+        </div>
+
+        <!-- Result Summary breakdown -->
+        <div class="result-summary">
+          <h3>Question Review</h3>
+          <div class="summary-list" id="summary-list">
+            <!-- Review rows dynamically generated -->
+          </div>
+        </div>
+
+        <button id="btn-restart" class="btn btn-primary btn-block">Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
